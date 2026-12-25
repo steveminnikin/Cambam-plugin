@@ -4,27 +4,14 @@ This Excel template allows you to manually enter calibration data (volume/height
 
 ## Files
 
-- `DipstickCalibrationTemplate.xlsm` - Excel template with data entry sections
-- `JSONExport.bas` - VBA module for JSON export functionality
+- `DipstickCalibrationTemplate.xlsm` - Excel template with data entry sections, export macro and Export button
+- `JSONExport.bas` - Source copy of the export macro
 
-## Setup Instructions
+## Setup
 
-### Importing the VBA Module
+The template already includes the `ExportToJSON` macro and an **Export** button, so there is nothing to import. If Excel shows a security warning when you open it, click **Enable Content** so the button works.
 
-1. Open `DipstickCalibrationTemplate.xlsm` in Excel
-2. Press `Alt + F11` to open the VBA Editor
-3. In the VBA Editor, go to **File > Import File...**
-4. Select `JSONExport.bas` and click Open
-5. Close the VBA Editor
-6. Save the workbook
-
-### Adding the Export Button (Optional)
-
-1. Go to **Developer** tab (enable it in File > Options > Customize Ribbon if not visible)
-2. Click **Insert** > **Button (Form Control)**
-3. Draw a button on the sheet
-4. In the "Assign Macro" dialog, select `ExportToJSON`
-5. Right-click the button and select "Edit Text" to rename it "Export to JSON"
+`JSONExport.bas` is a copy of the macro source. You only need it to restore the macro if it goes missing: press `Alt + F11`, then use **File > Import File...**.
 
 ## Using the Template
 
@@ -57,7 +44,7 @@ Example:
 ### Exporting to JSON
 
 1. Fill in all required fields
-2. Run the `ExportToJSON` macro (via button or Alt+F8)
+2. Click the **Export** button (or press `Alt + F8` and run `ExportToJSON`)
 3. Choose a save location for the JSON file
 4. Use the exported JSON file with the CamBam Dipstick Plugin
 
