@@ -7,6 +7,7 @@ Namespace CamBamPlugin
 
     Public Class CalForm
         Private myFile As String
+        Private tankDimensions As String = String.Empty
         Private isFileSelected As Boolean
         Private isRegIncrements As Boolean
         Private commonDetails As CommonDetails
@@ -85,6 +86,8 @@ Namespace CamBamPlugin
                 'clear the current dipstick from the UI and create a fresh template
                 myUI.FileNew(True, True, True)
                 commonDetails = New CommonDetails(Me)
+                ' Must be set before CreatePart, which uses it to name the engraving operation
+                commonDetails.Model.TankDimensions = tankDimensions
                 Dim myDoc As CADFile = commonDetails.CreateCADFile()
                 Dim myLayer As Layer = commonDetails.CreateLayer(myDoc, commonDetails.Model.Ref)
                 Dim myPart As CAMPart = commonDetails.CreatePart(myDoc, commonDetails.Model.Ref)
@@ -239,6 +242,7 @@ Namespace CamBamPlugin
                     Dim parser As New JSONCalibrationParser()
                     Dim jsonData As CalibrationData = parser.Parse(myFile, False)
 
+                    tankDimensions = jsonData.TankDimensions
                     txtFullVol.Text = jsonData.FullVolume.ToString()
                     txtIncrements.Text = jsonData.Increments.ToString()
                     txtDipHeight.Text = jsonData.TopHeight.ToString()

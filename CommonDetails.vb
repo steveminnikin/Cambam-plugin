@@ -70,6 +70,11 @@ Public Class CommonDetails
         myArcCentreMode = ArcCenterModes.IncrementalFromP1
         myDoc.MachiningOptions.ArcCenterMode = myArcCentreMode
 
+        ' CamBam suggests "<drawing name>.nc" when producing G-code for the whole drawing
+        If Not String.IsNullOrWhiteSpace(Model.TankDimensions) Then
+            myDoc.Name = Model.TankDimensions
+        End If
+
         Return myDoc
     End Function
 
@@ -120,7 +125,7 @@ Public Class CommonDetails
 
             Dim myEngrave = New CamBam.CAM.MOPEngrave()
             With myEngrave
-                .Name = Trim(Model.TankDimensions & " Engrave")
+                .Name = If(String.IsNullOrWhiteSpace(Model.TankDimensions), "Engrave", Model.TankDimensions)
                 .CutFeedrate = myFeedRate
                 .DepthIncrement = myDepthInc
                 .TargetDepth = myTarget
